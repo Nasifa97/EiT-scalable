@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  grpc-server:
+    image: jonasskovbakke/grpc-template-server:latest
+    build: .
+    ports:
+      - "50052:50052"
+    deploy:
+      replicas: 3  # Number of service replicas
+      placement:
+        constraints:
+          - node.role == worker  # Ensures the service only runs on worker nodes
+      resources:
+        limits:
+          cpus: "1.0"  # Limit the service to use only 1 CPU core
+        reservations:
+          cpus: "1.0"  # Reserve 1 CPU core for this service

@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  grpc-server:
+    image: jonasskovbakke/grpc-server:latest
+    build: .
+    ports:
+      - "50051:50051"
+    deploy:
+      replicas: 3  # Number of service replicas
+      placement:
+        constraints:
+          - node.role == worker  # Ensures the service only runs on worker nodes
